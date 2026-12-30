@@ -31,3 +31,10 @@ def play_round(ratings, matches):
         new_ratings[match.away_team] = new_away
 
     return new_ratings
+
+def simulate_season(rounds):
+    ratings = {}
+    for matches in rounds.values():
+        ratings = play_round(ratings, matches)
+
+    return ratings

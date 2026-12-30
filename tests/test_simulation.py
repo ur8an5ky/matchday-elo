@@ -1,6 +1,6 @@
 import pytest
 from elo.matches import Match
-from elo.simulation import match_score, predict_round, play_round
+from elo.simulation import match_score, predict_round, play_round, simulate_season
 
 @pytest.fixture
 def ratings():
@@ -38,3 +38,16 @@ def test_new_teams_start_at_1500():
     new_ratings = play_round({}, matches)
     assert new_ratings["A"] == pytest.approx(1510)
     assert new_ratings["B"] == pytest.approx(1490)
+
+def test_season_has_20_teams(rounds):
+    ratings = simulate_season(rounds)
+    assert len(ratings) == 20
+
+def test_season_rating_sum(rounds):
+    ratings = simulate_season(rounds)
+    assert sum(ratings.values()) == pytest.approx(30000)
+
+def test_season_final_ratings(rounds):
+    ratings = simulate_season(rounds)
+    assert ratings["Liverpool FC"] == pytest.approx(1614.6, abs=0.1)
+    assert ratings["Southampton FC"] == pytest.approx(1328.1, abs=0.1)
