@@ -1,4 +1,5 @@
 from pathlib import Path
+from elo.evaluation import home_win_rate, prediction_accuracy
 from elo.matches import load_rounds
 from elo.simulation import simulate_season
 
@@ -11,6 +12,10 @@ def main():
 
     for position, (team, rating) in enumerate(table, start=1):
         print(f"{position:>2}. {team:<30} {rating:.1f}")
+
+    print()
+    print(f"Elo accuracy:  {prediction_accuracy(rounds):.1%}")
+    print(f"Home win rate: {home_win_rate(rounds):.1%}")
 
 if __name__ == "__main__":
     main()
